@@ -1,0 +1,6 @@
+# Never commit credentials
+*.pem
+*.key
+kubeconfig*
+.env
+harness-delegate*.y*ml

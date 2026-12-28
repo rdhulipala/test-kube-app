@@ -1,0 +1,13 @@
+# k3s's built-in load balancer publishes this on the server's own port 80.
+# It does not create a paid AWS load balancer.
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello
+spec:
+  type: LoadBalancer
+  selector:
+    app: hello
+  ports:
+    - port: 80
+      targetPort: 80
