@@ -15,5 +15,8 @@ Run on the server, from the root of this repo:
 
     sudo k3s kubectl apply -f k8s/
 
-The goal is for a Harness pipeline to deploy `k8s/` on every push to `main`.
-That pipeline is not set up yet.
+## Deploy with Harness
+
+The `ci_pipeline` pipeline in `.harness/` is set to run on pushes to `main` that
+change `k8s/`. It runs `kubectl apply` through the delegate on the Mac, so the Mac
+must be awake with the SSH tunnel to the server open.

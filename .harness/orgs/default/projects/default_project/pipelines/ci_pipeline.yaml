@@ -1,5 +1,35 @@
+# Deploys k8s/ to the k3s cluster from the delegate running on the Mac.
+# Needs: the Mac awake, the SSH tunnel to port 6443 open, and
+# ~/.kube/harness.yaml in place.
 pipeline:
+  on:
+    push:
+      branches:
+        - main
+      paths:
+        - "k8s/**"
   stages:
-    - steps:
-        - run:
-            script: echo "hello world"
+    - name: deploy
+      runtime: shell
+      delegate: onboarding-delegate-r86zs6
+      steps:
+        - name: check-cluster
+          run:
+            shell: bash
+            script: |
+              set -euo pipefail
+              export PATH="/opt/homebrew/bin:$PATH"
+              export KUBECONFIG=/Users/sindhudhulipala/.kube/harness.yaml
+              hostname
+              kubectl get deployments --request-timeout=15s
+        - name: deploy-app
+          run:
+            shell: bash
+            script: |
+              set -euo pipefail
+              export PATH="/opt/homebrew/bin:$PATH"
+              export KUBECONFIG=/Users/sindhudhulipala/.kube/harness.yaml
+              kubectl apply -f k8s/
+              # Restart so pods pick up changes to the HTML right away.
+              kubectl rollout restart deployment/hello
+              kubectl rollout status deployment/hello --timeout=180s
