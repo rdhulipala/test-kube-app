@@ -1,0 +1,27 @@
+pipeline:
+  stages:
+    - steps:
+        - name: rolling_deploy
+          id: rolling_deploy
+          deploy:
+            uses: k8sRollingDeployStep
+      name: hello_kube_deploy
+      id: hello_kube_deploy
+      service:
+        type: kubernetes
+        items:
+          - id: hello
+            ref: main
+      environment:
+        items:
+          - id: dev
+            deploy-to: k3s_default
+      runtime:
+        kubernetes:
+          namespace: default
+          connector: connector_k3s
+      rollback:
+        - name: rollback
+          id: rollback
+          deploy:
+            uses: k8sRollingRollbackStep
