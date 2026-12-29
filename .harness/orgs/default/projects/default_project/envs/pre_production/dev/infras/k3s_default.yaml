@@ -1,0 +1,12 @@
+infrastructureDefinition:
+  name: k3s-default
+  identifier: k3s_default
+  tags: {}
+  type: KubernetesDirect
+  deploymentType: Kubernetes
+  spec:
+    connectorRef: connector_k3s
+    namespace: default
+    releaseName: release-<+INFRA_KEY_SHORT_ID>
+  allowSimultaneousDeployments: false
+  environmentRef: dev
