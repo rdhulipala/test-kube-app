@@ -17,9 +17,10 @@ pipeline:
           - id: dev
             deploy-to: k3s_default
       runtime:
-        kubernetes:
-          namespace: default
-          connector: connector_k3s
+        delegate: {}
+      on-failure:
+        errors: all
+        action: stage-rollback
       rollback:
         - name: rollback
           id: rollback
