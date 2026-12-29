@@ -1,0 +1,22 @@
+service:
+  name: hello
+  identifier: hello
+  serviceDefinition:
+    type: Kubernetes
+    spec:
+      manifests:
+        - manifest:
+            identifier: hello_manifests
+            spec:
+              store:
+                spec:
+                  connectorRef: connector_Github_rdhulipala
+                  gitFetchType: Branch
+                  branch: main
+                  paths:
+                    - k8s/
+                type: Github
+              optionalValuesYaml: false
+              enableDeclarativeRollback: false
+              skipResourceVersioning: false
+            type: K8sManifest
