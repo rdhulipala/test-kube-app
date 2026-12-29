@@ -10,7 +10,8 @@ service:
             spec:
               store:
                 spec:
-                  connectorRef: connector_Github_rdhulipala
+                  connectorRef: github_account
+                  repoName: test-kube-app
                   gitFetchType: Branch
                   branch: main
                   paths:
