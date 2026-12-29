@@ -10,8 +10,10 @@ pipeline:
         - "k8s/**"
   stages:
     - name: deploy
-      runtime: shell
-      delegate: onboarding-delegate-r86zs6
+      runtime:
+        type: shell
+        delegate:
+          - onboarding-delegate-r86zs6
       steps:
         - name: check-cluster
           run:
