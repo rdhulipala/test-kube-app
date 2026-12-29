@@ -8,6 +8,6 @@ data:
     <html>
       <head><title>Hello Kubernetes</title></head>
       <body style="font-family: sans-serif; text-align: center; margin-top: 15vh">
-        <h1>Hello from Kubernetes on AWS via Harness CICD pipeline</h1>
+        <h1>Hello from Kubernetes on AWS via Harness CICD pipeline!!</h1>
       </body>
     </html>
