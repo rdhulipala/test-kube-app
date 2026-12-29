@@ -17,7 +17,8 @@ pipeline:
           - id: dev
             deploy-to: k3s_default
       runtime:
-        delegate: {}
+        delegate:
+          - docker-delegate
       on-failure:
         errors: all
         action: stage-rollback
