@@ -31,7 +31,12 @@ pipeline:
               set -euo pipefail
               export PATH="/opt/homebrew/bin:$PATH"
               export KUBECONFIG=/Users/sindhudhulipala/.kube/harness.yaml
-              kubectl apply -f k8s/
+              # Get a fresh copy of the latest main (the repo is public).
+              SRC=$(mktemp -d)
+              trap 'rm -rf "$SRC"' EXIT
+              GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 --branch main https://github.com/rdhulipala/test-kube-app "$SRC"
+              echo "Deploying commit $(git -C "$SRC" log -1 --format='%h %s')"
+              kubectl apply -f "$SRC/k8s/"
               # Restart so pods pick up changes to the HTML right away.
               kubectl rollout restart deployment/hello
               kubectl rollout status deployment/hello --timeout=180s
