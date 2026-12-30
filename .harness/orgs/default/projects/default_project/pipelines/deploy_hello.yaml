@@ -4,9 +4,53 @@ pipeline:
   projectIdentifier: default_project
   orgIdentifier: default
   tags: {}
-  delegateSelectors:
-    - docker-delegate
+  properties:
+    ci:
+      codebase:
+        connectorRef: github_account
+        repoName: test-kube-app
+        build:
+          type: branch
+          spec:
+            branch: main
   stages:
+    - stage:
+        name: build
+        identifier: build
+        description: ""
+        type: CI
+        spec:
+          cloneCodebase: true
+          platform:
+            os: Linux
+            arch: Amd64
+          runtime:
+            type: Cloud
+            spec: {}
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Check page
+                  identifier: checkPage
+                  spec:
+                    shell: Sh
+                    command: |-
+                      set -e
+                      test -s app/index.html
+                      grep -q '<h1>.*</h1>' app/index.html
+                      grep -q '</html>' app/index.html
+                      echo "Page looks OK"
+              - step:
+                  type: BuildAndPushDockerRegistry
+                  name: Build and push image
+                  identifier: buildAndPush
+                  spec:
+                    connectorRef: connector_DockerRegistry
+                    repo: vsindhu/hello
+                    tags:
+                      - <+pipeline.sequenceId>
+                    dockerfile: app/Dockerfile
     - stage:
         name: deploy
         identifier: deploy
@@ -40,6 +84,8 @@ pipeline:
                   spec:
                     pruningEnabled: false
         tags: {}
+        delegateSelectors:
+          - docker-delegate
         failureStrategies:
           - onFailure:
               errors:

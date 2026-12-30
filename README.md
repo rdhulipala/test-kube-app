@@ -15,8 +15,16 @@ Run on the server, from the root of this repo:
 
     sudo k3s kubectl apply -f k8s/
 
-## Deploy with Harness
+## CI/CD with Harness
 
-The `ci_pipeline` pipeline in `.harness/` is set to run on pushes to `main` that
-change `k8s/`. It runs `kubectl apply` through the delegate on the Mac, so the Mac
-must be awake with the SSH tunnel to the server open.
+`deploy_hello` builds and deploys the app:
+
+1. **build** (Harness Cloud): checks `app/index.html`, builds `app/Dockerfile` and
+   pushes `vsindhu/hello:<run number>` to Docker Hub.
+2. **deploy** (`docker-delegate` on the Mac): rolls that image out using the
+   templates in `deploy/`, and rolls back if it fails. The SSH tunnel must be open.
+
+To change the page, edit `app/index.html`.
+
+`k8s/` is the earlier version without an image build. Only `ci_pipeline` uses it.
+`cd_pipeline` is an unfinished v1 experiment.

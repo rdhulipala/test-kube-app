@@ -1,0 +1,2 @@
+# Harness fills this in with the image the Build stage just pushed.
+image: <+artifact.image>

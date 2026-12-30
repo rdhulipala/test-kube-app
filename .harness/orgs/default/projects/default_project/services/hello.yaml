@@ -4,6 +4,16 @@ service:
   serviceDefinition:
     type: Kubernetes
     spec:
+      artifacts:
+        primary:
+          primaryArtifactRef: hello_image
+          sources:
+            - identifier: hello_image
+              type: DockerRegistry
+              spec:
+                connectorRef: connector_DockerRegistry
+                imagePath: vsindhu/hello
+                tag: <+pipeline.sequenceId>
       manifests:
         - manifest:
             identifier: hello_manifests
@@ -15,8 +25,10 @@ service:
                   gitFetchType: Branch
                   branch: main
                   paths:
-                    - k8s/
+                    - deploy/templates/
                 type: Github
+              valuesPaths:
+                - deploy/values.yaml
               optionalValuesYaml: false
               enableDeclarativeRollback: false
               skipResourceVersioning: false
