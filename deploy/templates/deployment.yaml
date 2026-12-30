@@ -4,7 +4,6 @@ metadata:
   name: hello
 spec:
   replicas: 2
-  progressDeadlineSeconds: 60
   selector:
     matchLabels:
       app: hello
@@ -26,5 +25,5 @@ spec:
               memory: 64Mi
           readinessProbe:
             httpGet:
-              path: /broken
+              path: /
               port: 80
