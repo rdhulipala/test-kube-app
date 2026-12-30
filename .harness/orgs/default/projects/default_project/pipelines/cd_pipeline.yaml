@@ -1,13 +1,7 @@
 pipeline:
   stages:
-    - steps:
-        - name: rolling_deploy
-          id: rolling_deploy
-          deploy:
-            uses: k8sRollingDeployStep
-          delegate: docker-delegate
-      name: hello_kube_deploy
-      id: hello_kube_deploy
+    - name: Deploy
+      id: Deploy
       service:
         type: kubernetes
         items:
@@ -17,15 +11,21 @@ pipeline:
         items:
           - id: dev
             deploy-to: k3s_default
-      runtime:
-        kubernetes:
-          namespace: default
-          connector: connector_k3s
+      steps:
+        - name: Kubernetes Rolling Deploy
+          id: k8sRollingDeployStep
+          template:
+            uses: k8sRollingDeployStep
+      rollback:
+        - group:
+            steps:
+              - name: Kubernetes Rolling Rollback
+                id: k8sRollingRollbackStep
+                template:
+                  uses: k8sRollingRollbackStep
+          id: k8sRollingRollback
+          name: Kubernetes Rolling Rollback
       on-failure:
         errors: all
         action: stage-rollback
-      rollback:
-        - name: rollback
-          id: rollback
-          deploy:
-            uses: k8sRollingRollbackStep
+      runtime: cloud
