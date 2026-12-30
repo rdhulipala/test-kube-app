@@ -5,6 +5,7 @@ pipeline:
           id: rolling_deploy
           deploy:
             uses: k8sRollingDeployStep
+          delegate: docker-delegate
       name: hello_kube_deploy
       id: hello_kube_deploy
       service:
