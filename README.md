@@ -20,9 +20,12 @@ Run on the server, from the root of this repo:
 `deploy_hello` builds and deploys the app:
 
 1. **build** (Harness Cloud): checks `app/index.html`, builds `app/Dockerfile` and
-   pushes `vsindhu/hello:<run number>` to Docker Hub.
+   pushes `vsindhu/hello:<run number>-<commit>` to Docker Hub.
 2. **deploy** (`docker-delegate` on the Mac): rolls that image out using the
    templates in `deploy/`, and rolls back if it fails. The SSH tunnel must be open.
+
+The deploy stage reads the tag saved by the build stage, not its own run number, so
+a failed deploy can be re-run on its own and still use the image already built.
 
 To change the page, edit `app/index.html`.
 

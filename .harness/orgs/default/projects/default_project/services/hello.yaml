@@ -13,7 +13,7 @@ service:
               spec:
                 connectorRef: connector_DockerRegistry
                 imagePath: vsindhu/hello
-                tag: <+pipeline.sequenceId>
+                tag: <+pipeline.stages.build.spec.execution.steps.setTag.output.outputVariables.IMAGE_TAG>
       manifests:
         - manifest:
             identifier: hello_manifests
